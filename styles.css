@@ -160,10 +160,6 @@ html:lang(bg) #language {
   padding-left: 1.9rem;
 }
 
-html[data-currency="BGN"] .money-input input {
-  padding-left: 3em;
-}
-
 input[aria-invalid="true"] {
   outline: 1px solid #ff9a94;
   outline-offset: 1px;
