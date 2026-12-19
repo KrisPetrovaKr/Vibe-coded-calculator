@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>LeadPredictor</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="vendor/chart.js/chart.umd.min.js" defer></script>
+  <script src="monthly-chart.js" defer></script>
   <script src="calculator.js" defer></script>
 </head>
 <body>
@@ -74,11 +76,19 @@
       <div class="calculator-dashboard">
         <section class="campaign-results" aria-label="Campaign results">
           <figure class="monthly-chart">
-            <!-- Chart.js will draw the month and people axes, grouped data, and hover tooltip. -->
-            <canvas id="monthly-chart" role="img" aria-label="Example of monthly prospects, leads, and customers">
-              The six-month campaign targets 125 prospects, 25 leads, and 10 customers.
-            </canvas>
-            <figcaption>Sample chart</figcaption>
+            <div class="chart-plot">
+              <canvas id="monthly-chart" tabindex="0" role="img" aria-describedby="chart-help"></canvas>
+              <p id="chart-message" hidden>Correct the highlighted fields to see the chart.</p>
+            </div>
+            <div class="chart-pages" hidden>
+              <button type="button" id="previous-months" aria-controls="monthly-chart">Previous</button>
+              <span id="month-range" aria-live="polite"></span>
+              <button type="button" id="next-months" aria-controls="monthly-chart">Next</button>
+            </div>
+            <figcaption class="visually-hidden" id="chart-help">
+              Cumulative targets. Hover, tap, or use the up and down arrow keys to inspect a month.
+            </figcaption>
+            <span class="visually-hidden" id="month-details" aria-live="polite"></span>
           </figure>
 
           <div class="result-cards">
