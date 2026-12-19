@@ -87,6 +87,8 @@ function renderResults(targets) {
     meter.textContent = percentage.textContent;
     meter.setAttribute("aria-hidden", String(!targets));
   }
+
+  updateMonthlyChart(targets, startDate.valueAsDate, endDate.valueAsDate);
 }
 
 function updateCalculator() {
