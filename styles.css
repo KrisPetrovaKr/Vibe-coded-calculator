@@ -154,6 +154,17 @@ input, select {
   padding-left: 1.9rem;
 }
 
+input[aria-invalid="true"] {
+  outline: 1px solid #ff9a94;
+  outline-offset: 1px;
+}
+
+.field-error:not(:empty) {
+  display: block;
+  margin-top: 0.375rem;
+  color: #ffb5af;
+}
+
 /* Results */
 .campaign-results {
   grid-template-columns: minmax(0, 1fr) minmax(14rem, 32%);
@@ -173,14 +184,23 @@ input, select {
   height: 100%;
 }
 
+.monthly-chart figcaption {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-size: 0.75rem;
+  color: var(--label);
+}
+
 .result-cards {
   display: grid;
   gap: 0.875rem;
+  min-width: 0;
 }
 
 .result-card {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.5rem;
   padding: clamp(0.875rem, 1.3vw, 1.25rem);
@@ -223,6 +243,7 @@ input, select {
 
 .result-count {
   grid-column: 1 / -1;
+  overflow-wrap: anywhere;
   font-size: 2.5em;
   font-weight: 700;
   line-height: 1;
@@ -237,6 +258,10 @@ input, select {
   border: 0;
   border-radius: 1rem;
   background: transparent;
+}
+
+.result-meter[aria-hidden="true"] {
+  visibility: hidden;
 }
 
 .result-meter::-webkit-meter-bar {
@@ -373,13 +398,13 @@ input[type="range"]::-moz-range-thumb {
   }
 
   .result-card {
-    grid-template-columns: 1fr auto auto;
+    display: flex;
+    flex-wrap: wrap;
     column-gap: 1rem;
   }
 
-  .result-card h2,
-  .result-count {
-    grid-area: auto;
+  .result-card h2 {
+    margin-right: auto;
   }
 
   .result-count {

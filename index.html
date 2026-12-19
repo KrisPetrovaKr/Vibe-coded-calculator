@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>LeadPredictor</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="calculator.js" defer></script>
 </head>
 <body>
   <main>
@@ -36,28 +37,36 @@
 
           <div class="form-field">
             <label for="campaign-start">Campaign Start</label>
-            <input type="date" id="campaign-start" name="campaign-start" value="2026-05-08">
+            <input type="date" id="campaign-start" name="campaign-start" value="2026-05-08"
+                   required aria-describedby="campaign-start-error">
+            <span class="field-error" id="campaign-start-error" role="alert"></span>
           </div>
 
           <div class="form-field">
             <label for="campaign-end">Campaign End</label>
-            <input type="date" id="campaign-end" name="campaign-end" value="2026-11-04">
+            <input type="date" id="campaign-end" name="campaign-end" value="2026-11-04"
+                   required aria-describedby="campaign-end-error">
+            <span class="field-error" id="campaign-end-error" role="alert"></span>
           </div>
 
           <div class="form-field">
             <label for="total-revenue">Total Revenue</label>
             <div class="money-input">
               <span class="currency-symbol" aria-hidden="true">$</span>
-              <input type="number" id="total-revenue" name="total-revenue" value="10000" step="any">
+              <input type="number" id="total-revenue" name="total-revenue" value="10000"
+                     min="0.01" step="0.01" required aria-describedby="total-revenue-error">
             </div>
+            <span class="field-error" id="total-revenue-error" role="alert"></span>
           </div>
 
           <div class="form-field">
             <label for="average-order-value">Avg. Order Value</label>
             <div class="money-input">
               <span class="currency-symbol" aria-hidden="true">$</span>
-              <input type="number" id="average-order-value" name="average-order-value" value="1000" step="any">
+              <input type="number" id="average-order-value" name="average-order-value" value="1000"
+                     min="0.01" step="0.01" required aria-describedby="average-order-value-error">
             </div>
+            <span class="field-error" id="average-order-value-error" role="alert"></span>
           </div>
         </fieldset>
       </div>
@@ -66,12 +75,12 @@
         <section class="campaign-results" aria-label="Campaign results">
           <figure class="monthly-chart">
             <!-- Chart.js will draw the month and people axes, grouped data, and hover tooltip. -->
-            <canvas id="monthly-chart" role="img" aria-label="Monthly prospects, leads, and customers">
+            <canvas id="monthly-chart" role="img" aria-label="Example of monthly prospects, leads, and customers">
               The six-month campaign targets 125 prospects, 25 leads, and 10 customers.
             </canvas>
+            <figcaption>Sample chart</figcaption>
           </figure>
 
-          <!-- Counts and shares of total prospects use the initial campaign values. -->
           <div class="result-cards">
             <section class="result-card" aria-labelledby="prospects-title">
               <h2 id="prospects-title">
@@ -122,15 +131,17 @@
           <div class="form-field">
             <label for="lead-response-rate">Lead Response Rate</label>
             <input type="range" id="lead-response-rate" name="lead-response-rate"
-                   min="0" max="100" step="0.01" value="40">
+                   min="0" max="100" step="0.01" value="40" aria-describedby="lead-response-rate-error">
             <output class="rate-value" id="lead-response-value" for="lead-response-rate">40.00%</output>
+            <span class="field-error" id="lead-response-rate-error" role="alert"></span>
           </div>
 
           <div class="form-field">
             <label for="prospect-response-rate">Prospect Response Rate</label>
             <input type="range" id="prospect-response-rate" name="prospect-response-rate"
-                   min="0" max="100" step="0.01" value="20">
+                   min="0" max="100" step="0.01" value="20" aria-describedby="prospect-response-rate-error">
             <output class="rate-value" id="prospect-response-value" for="prospect-response-rate">20.00%</output>
+            <span class="field-error" id="prospect-response-rate-error" role="alert"></span>
           </div>
         </fieldset>
       </div>
