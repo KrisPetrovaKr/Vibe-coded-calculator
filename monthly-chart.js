@@ -26,17 +26,15 @@ function monthlyTotals(total, months, duration) {
   return months.map(month => month === duration ? total : Math.round(total * month / duration));
 }
 
-const compactCount = new Intl.NumberFormat("en-US", { notation: "compact" });
-
 function createMonthlyChart() {
   return new Chart(canvas, {
     type: "bar",
     data: {
       labels: [],
       datasets: [
-        { label: "Prospects", data: [], backgroundColor: "#646e7e", barPercentage: 0.9, maxBarThickness: 72, order: 3 },
-        { label: "Leads", data: [], backgroundColor: "#808b9d", barPercentage: 0.76, maxBarThickness: 60, order: 2 },
-        { label: "Customers", data: [], backgroundColor: "#b7bfcc", barPercentage: 0.64, maxBarThickness: 50, order: 1 }
+        { key: "prospects", data: [], backgroundColor: "#646e7e", barPercentage: 0.9, maxBarThickness: 72, order: 3 },
+        { key: "leads", data: [], backgroundColor: "#808b9d", barPercentage: 0.76, maxBarThickness: 60, order: 2 },
+        { key: "customers", data: [], backgroundColor: "#b7bfcc", barPercentage: 0.64, maxBarThickness: 50, order: 1 }
       ]
     },
     options: {
@@ -58,11 +56,11 @@ function createMonthlyChart() {
             includeBounds: false,
             maxRotation: 0,
             font: { size: 10 },
-            callback: value => value === 1 ? "1 person" : compactCount.format(value) + " people"
+            callback: value => formats.compact.format(value) + " " + (value === 1 ? messages.person : messages.people)
           }
         },
         y: {
-          title: { display: true, text: "Months", color: "#e1e6ee" },
+          title: { display: true, color: "#e1e6ee" },
           grid: { color: "#334052" },
           ticks: { autoSkip: false, color: "#e1e6ee", font: { size: 11 } }
         }
@@ -75,7 +73,7 @@ function createMonthlyChart() {
           borderColor: "#bcc5d0",
           borderWidth: 1,
           itemSort: (a, b) => a.datasetIndex - b.datasetIndex,
-          callbacks: { title: items => "Month #" + items[0].label }
+          callbacks: { title: items => messages.month + items[0].label }
         }
       }
     }
@@ -92,15 +90,17 @@ function showMonthPage() {
   chartPages.hidden = monthCount <= monthsPerPage;
   previousMonths.disabled = firstMonth === 1;
   nextMonths.disabled = lastMonth === monthCount;
-  document.getElementById("month-range").textContent = firstMonth + "–" + lastMonth + " of " + monthCount;
-  canvas.setAttribute("aria-label", "Cumulative prospects, leads and customers for months " +
-    firstMonth + " through " + lastMonth + " of " + monthCount);
+  const range = firstMonth + "–" + lastMonth + " " + messages.of + " " + monthCount;
+  document.getElementById("month-range").textContent = range;
+  canvas.setAttribute("aria-label", messages.chartLabel(range));
 
   chart.data.labels = months;
-  const totals = [campaignTargets.prospects, campaignTargets.leads, campaignTargets.customers];
-  chart.data.datasets.forEach((dataset, index) => {
-    dataset.data = monthlyTotals(totals[index], months, monthCount);
-  });
+  for (const dataset of chart.data.datasets) {
+    dataset.label = messages[dataset.key];
+    dataset.data = monthlyTotals(campaignTargets[dataset.key], months, monthCount);
+  }
+  chart.options.locale = messages.locale;
+  chart.options.scales.y.title.text = messages.months;
   chart.options.scales.x.max = campaignTargets.prospects;
   selectMonth(-1);
 }
@@ -111,10 +111,10 @@ function selectMonth(index) {
   const active = [];
   const details = [];
   if (index >= 0) {
-    details.push("Month #" + chart.data.labels[index]);
+    details.push(messages.month + chart.data.labels[index]);
     chart.data.datasets.forEach((dataset, datasetIndex) => {
       active.push({ datasetIndex, index });
-      details.push(dataset.label + ": " + dataset.data[index]);
+      details.push(dataset.label + ": " + formats.count.format(dataset.data[index]));
     });
   }
   monthDetails.textContent = details.join(", ");

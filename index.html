@@ -6,6 +6,7 @@
   <title>LeadPredictor</title>
   <link rel="stylesheet" href="styles.css">
   <script src="vendor/chart.js/chart.umd.min.js" defer></script>
+  <script src="localization.js" defer></script>
   <script src="monthly-chart.js" defer></script>
   <script src="calculator.js" defer></script>
 </head>
@@ -22,51 +23,55 @@
           </h1>
         </header>
 
-        <fieldset class="campaign-settings" aria-label="Campaign settings">
+        <fieldset class="campaign-settings" data-i18n-label="settings" aria-label="Campaign settings">
           <div class="form-field">
-            <label for="language">Language</label>
+            <label for="language" data-i18n="language">Language</label>
             <select id="language" name="language">
-              <option value="en">English</option>
+              <option value="en" lang="en">English</option>
+              <option value="bg" lang="bg">Български</option>
             </select>
           </div>
 
           <div class="form-field">
-            <label for="currency">Currency</label>
+            <label for="currency" data-i18n="currency">Currency</label>
             <select id="currency" name="currency">
-              <option value="USD">$ US Dollar</option>
+              <option value="USD" data-i18n="USD">$ US Dollar</option>
+              <option value="EUR" data-i18n="EUR">€ Euro</option>
+              <option value="BGN" data-i18n="BGN">лв. Bulgarian Lev</option>
             </select>
+            <span class="visually-hidden" id="currency-name"></span>
           </div>
 
           <div class="form-field">
-            <label for="campaign-start">Campaign Start</label>
+            <label for="campaign-start" data-i18n="start">Campaign Start</label>
             <input type="date" id="campaign-start" name="campaign-start" value="2026-05-08"
                    required aria-describedby="campaign-start-error">
             <span class="field-error" id="campaign-start-error" role="alert"></span>
           </div>
 
           <div class="form-field">
-            <label for="campaign-end">Campaign End</label>
+            <label for="campaign-end" data-i18n="end">Campaign End</label>
             <input type="date" id="campaign-end" name="campaign-end" value="2026-11-04"
                    required aria-describedby="campaign-end-error">
             <span class="field-error" id="campaign-end-error" role="alert"></span>
           </div>
 
           <div class="form-field">
-            <label for="total-revenue">Total Revenue</label>
+            <label for="total-revenue" data-i18n="revenue">Total Revenue</label>
             <div class="money-input">
               <span class="currency-symbol" aria-hidden="true">$</span>
               <input type="number" id="total-revenue" name="total-revenue" value="10000"
-                     min="0.01" step="0.01" required aria-describedby="total-revenue-error">
+                     min="0.01" step="0.01" required aria-describedby="currency-name total-revenue-error">
             </div>
             <span class="field-error" id="total-revenue-error" role="alert"></span>
           </div>
 
           <div class="form-field">
-            <label for="average-order-value">Avg. Order Value</label>
+            <label for="average-order-value" data-i18n="orderValue">Avg. Order Value</label>
             <div class="money-input">
               <span class="currency-symbol" aria-hidden="true">$</span>
               <input type="number" id="average-order-value" name="average-order-value" value="1000"
-                     min="0.01" step="0.01" required aria-describedby="average-order-value-error">
+                     min="0.01" step="0.01" required aria-describedby="currency-name average-order-value-error">
             </div>
             <span class="field-error" id="average-order-value-error" role="alert"></span>
           </div>
@@ -74,18 +79,18 @@
       </div>
 
       <div class="calculator-dashboard">
-        <section class="campaign-results" aria-label="Campaign results">
+        <section class="campaign-results" data-i18n-label="results" aria-label="Campaign results">
           <figure class="monthly-chart">
             <div class="chart-plot">
               <canvas id="monthly-chart" tabindex="0" role="img" aria-describedby="chart-help"></canvas>
-              <p id="chart-message" hidden>Correct the highlighted fields to see the chart.</p>
+              <p id="chart-message" data-i18n="chartMessage" hidden>Correct the highlighted fields to see the chart.</p>
             </div>
             <div class="chart-pages" hidden>
-              <button type="button" id="previous-months" aria-controls="monthly-chart">Previous</button>
+              <button type="button" id="previous-months" data-i18n="previous" aria-controls="monthly-chart">Previous</button>
               <span id="month-range" aria-live="polite"></span>
-              <button type="button" id="next-months" aria-controls="monthly-chart">Next</button>
+              <button type="button" id="next-months" data-i18n="next" aria-controls="monthly-chart">Next</button>
             </div>
-            <figcaption class="visually-hidden" id="chart-help">
+            <figcaption class="visually-hidden" id="chart-help" data-i18n="chartHelp">
               Cumulative targets. Hover, tap, or use the up and down arrow keys to inspect a month.
             </figcaption>
             <span class="visually-hidden" id="month-details" aria-live="polite"></span>
@@ -97,13 +102,13 @@
                 <svg class="result-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M2 4h8l2 2h10v3H2zM2 11h20v9H2z"/>
                 </svg>
-                Prospects
+                <span data-i18n="prospects">Prospects</span>
               </h2>
               <span class="result-percentage" id="prospects-percentage">100%</span>
               <output class="result-count" id="prospects-count" aria-labelledby="prospects-title"
                       for="total-revenue average-order-value lead-response-rate prospect-response-rate">125</output>
               <meter class="result-meter" id="prospects-meter" min="0" max="100" value="100"
-                     aria-label="Total prospects">100%</meter>
+                     data-i18n-label="prospectsShare" aria-label="Total prospects">100%</meter>
             </section>
 
             <section class="result-card" aria-labelledby="leads-title">
@@ -112,13 +117,13 @@
                   <circle cx="12" cy="7" r="5"/>
                   <path d="M3 21a9 8 0 0 1 18 0z"/>
                 </svg>
-                Leads
+                <span data-i18n="leads">Leads</span>
               </h2>
               <span class="result-percentage" id="leads-percentage">20%</span>
               <output class="result-count" id="leads-count" aria-labelledby="leads-title"
                       for="total-revenue average-order-value lead-response-rate">25</output>
               <meter class="result-meter" id="leads-meter" min="0" max="100" value="20"
-                     aria-label="Leads as a percentage of prospects">20%</meter>
+                     data-i18n-label="leadsShare" aria-label="Leads as a percentage of prospects">20%</meter>
             </section>
 
             <section class="result-card" aria-labelledby="customers-title">
@@ -126,20 +131,20 @@
                 <svg class="result-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M6 2h12v2h5v2a8 8 0 0 1-7 8l-3 2v3h4v3H7v-3h4v-3l-3-2a8 8 0 0 1-7-8V4h5zM6 6H3a6 6 0 0 0 4 5zM18 6l-1 5a6 6 0 0 0 4-5z"/>
                 </svg>
-                Customers
+                <span data-i18n="customers">Customers</span>
               </h2>
               <span class="result-percentage" id="customers-percentage">8%</span>
               <output class="result-count" id="customers-count" aria-labelledby="customers-title"
                       for="total-revenue average-order-value">10</output>
               <meter class="result-meter" id="customers-meter" min="0" max="100" value="8"
-                     aria-label="Customers as a percentage of prospects">8%</meter>
+                     data-i18n-label="customersShare" aria-label="Customers as a percentage of prospects">8%</meter>
             </section>
           </div>
         </section>
 
-        <fieldset class="response-rates" aria-label="Response rates">
+        <fieldset class="response-rates" data-i18n-label="rates" aria-label="Response rates">
           <div class="form-field">
-            <label for="lead-response-rate">Lead Response Rate</label>
+            <label for="lead-response-rate" data-i18n="leadRate">Lead Response Rate</label>
             <input type="range" id="lead-response-rate" name="lead-response-rate"
                    min="0" max="100" step="0.01" value="40" aria-describedby="lead-response-rate-error">
             <output class="rate-value" id="lead-response-value" for="lead-response-rate">40.00%</output>
@@ -147,7 +152,7 @@
           </div>
 
           <div class="form-field">
-            <label for="prospect-response-rate">Prospect Response Rate</label>
+            <label for="prospect-response-rate" data-i18n="prospectRate">Prospect Response Rate</label>
             <input type="range" id="prospect-response-rate" name="prospect-response-rate"
                    min="0" max="100" step="0.01" value="20" aria-describedby="prospect-response-rate-error">
             <output class="rate-value" id="prospect-response-value" for="prospect-response-rate">20.00%</output>
