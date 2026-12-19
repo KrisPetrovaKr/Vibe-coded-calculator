@@ -40,21 +40,15 @@ function createMonthlyChart() {
       ]
     },
     options: {
-      indexAxis: "x",
+      indexAxis: "y",
       responsive: true,
       maintainAspectRatio: false,
       animation: false,
       // Draw the smaller groups over the prospects bar, all starting at zero.
       datasets: { bar: { grouped: false, categoryPercentage: 1 } },
-      interaction: { mode: "index", axis: "x", intersect: false },
+      interaction: { mode: "index", axis: "y", intersect: false },
       scales: {
         x: {
-          title: { display: true, text: "Months", color: "#e1e6ee" },
-          grid: { display: false },
-          ticks: { maxRotation: 0, color: "#e1e6ee", font: { size: 11 } }
-        },
-        y: {
-          title: { display: true, text: "People", color: "#e1e6ee" },
           beginAtZero: true,
           grid: { color: "#334052" },
           ticks: {
@@ -62,9 +56,15 @@ function createMonthlyChart() {
             precision: 0,
             maxTicksLimit: 8,
             includeBounds: false,
-            font: { size: 11 },
-            callback: value => compactCount.format(value)
+            maxRotation: 0,
+            font: { size: 10 },
+            callback: value => value === 1 ? "1 person" : compactCount.format(value) + " people"
           }
+        },
+        y: {
+          title: { display: true, text: "Months", color: "#e1e6ee" },
+          grid: { color: "#334052" },
+          ticks: { autoSkip: false, color: "#e1e6ee", font: { size: 11 } }
         }
       },
       plugins: {
@@ -101,7 +101,7 @@ function showMonthPage() {
   chart.data.datasets.forEach((dataset, index) => {
     dataset.data = monthlyTotals(totals[index], months, monthCount);
   });
-  chart.options.scales.y.max = campaignTargets.prospects;
+  chart.options.scales.x.max = campaignTargets.prospects;
   selectMonth(-1);
 }
 
@@ -124,12 +124,12 @@ function selectMonth(index) {
 }
 
 canvas.addEventListener("keydown", event => {
-  if (!chart || !["ArrowRight", "ArrowLeft", "Escape"].includes(event.key)) return;
+  if (!chart || !["ArrowDown", "ArrowUp", "Escape"].includes(event.key)) return;
   event.preventDefault();
   const last = chart.data.labels.length - 1;
   if (event.key === "Escape") selectMonth(-1);
-  if (event.key === "ArrowRight") selectMonth(Math.min(selectedIndex + 1, last));
-  if (event.key === "ArrowLeft") selectMonth(selectedIndex < 0 ? last : Math.max(0, selectedIndex - 1));
+  if (event.key === "ArrowDown") selectMonth(Math.min(selectedIndex + 1, last));
+  if (event.key === "ArrowUp") selectMonth(selectedIndex < 0 ? last : Math.max(0, selectedIndex - 1));
 });
 
 canvas.addEventListener("blur", () => {
