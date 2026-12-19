@@ -8,7 +8,6 @@ const translations = {
     currency: "Currency",
     USD: "$ US Dollar",
     EUR: "€ Euro",
-    BGN: "лв. Bulgarian Lev",
     start: "Campaign Start",
     end: "Campaign End",
     revenue: "Total Revenue",
@@ -49,7 +48,6 @@ const translations = {
     currency: "Валута",
     USD: "$ Щатски долар",
     EUR: "€ Евро",
-    BGN: "лв. Български лев",
     start: "Начало на кампанията",
     end: "Край на кампанията",
     revenue: "Общ оборот",
@@ -87,7 +85,7 @@ const translations = {
 
 const languageSelect = document.getElementById("language");
 const currencySelect = document.getElementById("currency");
-const currencySymbols = { USD: "$", EUR: "€", BGN: "лв." };
+const currencySymbols = { USD: "$", EUR: "€" };
 let messages;
 let formats;
 
@@ -112,7 +110,6 @@ function applyLanguage() {
 // Both money fields use the same unit, so choosing a currency leaves their ratio unchanged.
 function applyCurrency() {
   const code = currencySelect.value;
-  document.documentElement.dataset.currency = code;
   document.getElementById("currency-name").textContent = messages[code];
   for (const symbol of document.querySelectorAll(".currency-symbol")) {
     symbol.textContent = currencySymbols[code];
