@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeadPredictor</title>
+</head>
+<body>
+  <main>
+    <form class="calculator" id="lead-calculator" aria-labelledby="calculator-title">
+      <div class="calculator-sidebar">
+        <header class="brand">
+          <h1 id="calculator-title">
+            <svg class="brand-icon" width="32" height="32" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 3h20v3l-8 9v5l-4 2v-7L2 6z"/>
+            </svg>
+            <span class="brand-prefix">Lead</span>Predictor
+          </h1>
+        </header>
+
+        <fieldset class="campaign-settings" aria-label="Campaign settings">
+          <div class="form-field">
+            <label for="language">Language</label>
+            <select id="language" name="language">
+              <option value="en">🇺🇸 English</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="currency">Currency</label>
+            <select id="currency" name="currency">
+              <option value="USD">$ US Dollar</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="campaign-start">Campaign Start</label>
+            <input type="date" id="campaign-start" name="campaign-start" value="2026-05-08">
+          </div>
+
+          <div class="form-field">
+            <label for="campaign-end">Campaign End</label>
+            <input type="date" id="campaign-end" name="campaign-end" value="2026-11-04">
+          </div>
+
+          <div class="form-field">
+            <label for="total-revenue">Total Revenue</label>
+            <div class="money-input">
+              <span class="currency-symbol" aria-hidden="true">$</span>
+              <input type="number" id="total-revenue" name="total-revenue" value="10000" step="any">
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="average-order-value">Avg. Order Value</label>
+            <div class="money-input">
+              <span class="currency-symbol" aria-hidden="true">$</span>
+              <input type="number" id="average-order-value" name="average-order-value" value="1000" step="any">
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="calculator-dashboard">
+        <section class="campaign-results" aria-label="Campaign results">
+          <figure class="monthly-chart">
+            <!-- Chart.js will draw the month and people axes, grouped data, and hover tooltip. -->
+            <canvas id="monthly-chart" role="img" aria-label="Monthly prospects, leads, and customers">
+              The six-month campaign targets 125 prospects, 25 leads, and 10 customers.
+            </canvas>
+          </figure>
+
+          <!-- Counts and shares of total prospects use the initial campaign values. -->
+          <div class="result-cards">
+            <section class="result-card" aria-labelledby="prospects-title">
+              <h2 id="prospects-title">
+                <svg class="result-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M2 4h8l2 2h10v3H2zM2 11h20v9H2z"/>
+                </svg>
+                Prospects
+              </h2>
+              <span class="result-percentage" id="prospects-percentage">100%</span>
+              <output class="result-count" id="prospects-count" aria-labelledby="prospects-title"
+                      for="total-revenue average-order-value lead-response-rate prospect-response-rate">125</output>
+              <meter class="result-meter" id="prospects-meter" min="0" max="100" value="100"
+                     aria-label="Total prospects">100%</meter>
+            </section>
+
+            <section class="result-card" aria-labelledby="leads-title">
+              <h2 id="leads-title">
+                <svg class="result-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="7" r="5"/>
+                  <path d="M3 21a9 8 0 0 1 18 0z"/>
+                </svg>
+                Leads
+              </h2>
+              <span class="result-percentage" id="leads-percentage">20%</span>
+              <output class="result-count" id="leads-count" aria-labelledby="leads-title"
+                      for="total-revenue average-order-value lead-response-rate">25</output>
+              <meter class="result-meter" id="leads-meter" min="0" max="100" value="20"
+                     aria-label="Leads as a percentage of prospects">20%</meter>
+            </section>
+
+            <section class="result-card" aria-labelledby="customers-title">
+              <h2 id="customers-title">
+                <svg class="result-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 2h12v2h5v2a8 8 0 0 1-7 8l-3 2v3h4v3H7v-3h4v-3l-3-2a8 8 0 0 1-7-8V4h5zM6 6H3a6 6 0 0 0 4 5zM18 6l-1 5a6 6 0 0 0 4-5z"/>
+                </svg>
+                Customers
+              </h2>
+              <span class="result-percentage" id="customers-percentage">8%</span>
+              <output class="result-count" id="customers-count" aria-labelledby="customers-title"
+                      for="total-revenue average-order-value">10</output>
+              <meter class="result-meter" id="customers-meter" min="0" max="100" value="8"
+                     aria-label="Customers as a percentage of prospects">8%</meter>
+            </section>
+          </div>
+        </section>
+
+        <fieldset class="response-rates" aria-label="Response rates">
+          <div class="form-field">
+            <label for="lead-response-rate">Lead Response Rate</label>
+            <input type="range" id="lead-response-rate" name="lead-response-rate"
+                   min="0" max="100" step="0.01" value="40">
+            <output class="rate-value" id="lead-response-value" for="lead-response-rate">40.00%</output>
+          </div>
+
+          <div class="form-field">
+            <label for="prospect-response-rate">Prospect Response Rate</label>
+            <input type="range" id="prospect-response-rate" name="prospect-response-rate"
+                   min="0" max="100" step="0.01" value="20">
+            <output class="rate-value" id="prospect-response-value" for="prospect-response-rate">20.00%</output>
+          </div>
+        </fieldset>
+      </div>
+    </form>
+  </main>
+</body>
+</html>
