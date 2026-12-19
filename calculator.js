@@ -35,22 +35,22 @@ function setError(input, message) {
 function validateAmount(input) {
   const amount = input.valueAsNumber;
   if (!Number.isFinite(amount) || amount <= 0) {
-    setError(input, "Enter an amount greater than zero.");
+    setError(input, messages.positiveAmount);
   } else if (input.validity.stepMismatch || amount < 0.01) {
-    setError(input, "Use at most two decimal places.");
+    setError(input, messages.decimalPlaces);
   } else if (!Number.isSafeInteger(hundredths(amount))) {
-    setError(input, "Enter a smaller amount.");
+    setError(input, messages.smallerAmount);
   } else {
     setError(input, "");
   }
 }
 
 function validateInputs() {
-  setError(startDate, startDate.value ? "" : "Choose a start date.");
+  setError(startDate, startDate.value ? "" : messages.missingStart);
   if (!endDate.value) {
-    setError(endDate, "Choose an end date.");
+    setError(endDate, messages.missingEnd);
   } else if (endDate.valueAsNumber <= startDate.valueAsNumber) {
-    setError(endDate, "Choose a date after the campaign starts.");
+    setError(endDate, messages.dateOrder);
   } else {
     setError(endDate, "");
   }
@@ -59,16 +59,10 @@ function validateInputs() {
   validateAmount(orderValue);
   for (const rate of [leadRate, prospectRate]) {
     const valid = rate.valueAsNumber > 0 && rate.valueAsNumber <= 100;
-    setError(rate, valid ? "" : "Choose a response rate above 0% and up to 100%.");
+    setError(rate, valid ? "" : messages.invalidRate);
   }
   return form.checkValidity();
 }
-
-const countFormat = new Intl.NumberFormat("en-US");
-const percentFormat = new Intl.NumberFormat("en-US", {
-  style: "percent",
-  maximumFractionDigits: 2
-});
 
 function renderResults(targets) {
   for (const name of ["prospects", "leads", "customers"]) {
@@ -78,10 +72,10 @@ function renderResults(targets) {
 
     // All three shares use prospects as their denominator.
     const share = targets ? targets[name] / targets.prospects : 0;
-    count.value = targets ? countFormat.format(targets[name]) : "—";
-    percentage.textContent = targets ? percentFormat.format(share) : "—";
+    count.value = targets ? formats.count.format(targets[name]) : "—";
+    percentage.textContent = targets ? formats.share.format(share) : "—";
     if (share > 0 && share < 0.0001) {
-      percentage.textContent = "<0.01%";
+      percentage.textContent = "<" + formats.share.format(0.0001);
     }
     meter.value = share * 100;
     meter.textContent = percentage.textContent;
@@ -92,8 +86,8 @@ function renderResults(targets) {
 }
 
 function updateCalculator() {
-  document.getElementById("lead-response-value").value = leadRate.valueAsNumber.toFixed(2) + "%";
-  document.getElementById("prospect-response-value").value = prospectRate.valueAsNumber.toFixed(2) + "%";
+  document.getElementById("lead-response-value").value = formats.rate.format(leadRate.valueAsNumber / 100);
+  document.getElementById("prospect-response-value").value = formats.rate.format(prospectRate.valueAsNumber / 100);
 
   if (!validateInputs()) {
     renderResults(null);
@@ -105,13 +99,16 @@ function updateCalculator() {
     leadRate.valueAsNumber, prospectRate.valueAsNumber
   );
   if (!Number.isSafeInteger(targets.prospects)) {
-    setError(revenue, "The target is too large. Reduce revenue or increase the order value or rates.");
+    setError(revenue, messages.largeTarget);
     renderResults(null);
     return;
   }
   renderResults(targets);
 }
 
-form.addEventListener("input", updateCalculator);
+form.addEventListener("input", event => {
+  if (event.target.tagName === "INPUT") updateCalculator();
+});
+languageSelect.addEventListener("change", updateCalculator);
 form.addEventListener("submit", (event) => event.preventDefault());
 updateCalculator();

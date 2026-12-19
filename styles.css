@@ -128,6 +128,12 @@ input, select {
   background-position: 0.875rem calc(50% - 0.145rem), 0.875rem center;
 }
 
+html:lang(bg) #language {
+  background-image: linear-gradient(#fff 33.33%, #00966e 33.33% 66.67%, #d62612 66.67%);
+  background-size: 1.15rem 0.65rem;
+  background-position: 0.875rem center;
+}
+
 .campaign-settings :is(input, select):hover {
   border-color: #8394ac;
 }
@@ -152,6 +158,10 @@ input, select {
 
 .money-input input[type="number"] {
   padding-left: 1.9rem;
+}
+
+html[data-currency="BGN"] .money-input input {
+  padding-left: 3em;
 }
 
 input[aria-invalid="true"] {
@@ -260,7 +270,13 @@ input[aria-invalid="true"] {
   color: #101a2b;
 }
 
+html:lang(bg) .result-card h2 {
+  font-size: 1.16em;
+  line-height: 1.15;
+}
+
 .result-icon {
+  flex-shrink: 0;
   width: 1.45em;
   height: 1.45em;
   padding: 0.28em;
@@ -396,6 +412,7 @@ input[type="range"]::-moz-range-thumb {
 
   .campaign-settings {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: end;
   }
 }
 
@@ -440,6 +457,10 @@ input[type="range"]::-moz-range-thumb {
 
   .result-card h2 {
     margin-right: auto;
+  }
+
+  html:lang(bg) .result-card h2 {
+    flex: 1 1 0;
   }
 
   .result-count {
